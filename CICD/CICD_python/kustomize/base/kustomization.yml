@@ -1,0 +1,7 @@
+resources:
+  - deployment.yml
+  - service.yml
+  - namespace.yml
+images:
+  - name: docker8098/cicd-1-python
+    newTag: v7

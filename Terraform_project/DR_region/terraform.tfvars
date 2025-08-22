@@ -1,0 +1,16 @@
+vpc_name                    = "VPC-DR-Region"
+vpc_cidr                    = "10.0.0.0/16"
+subnet_name                 = "Subnet-DR-Region"
+subnet_cidr                 = "10.0.1.0/24"
+availability_zone           = "us-west-1a"
+map_public_ip_on_launch     = false
+ami_id                      = "ami-0c55b159cbfafe1f0" # Example AMI ID, replace with a valid one for your region
+instance_type               = "t2.micro"
+key_name                    = "sri" # Replace with your key pair name
+associate_public_ip_address = false
+instance_name               = "DR-Region-Instance"
+iam_role                    = "my-iam-role" # Replace with your IAM role name
+availability_zone_2         = "us-west-1b"
+map_public_ip_on_launch_2   = false
+subnet_cidr_2               = "10.0.2.0/24"
+subnet_name_2               = "Subnet-DR-Region-2"

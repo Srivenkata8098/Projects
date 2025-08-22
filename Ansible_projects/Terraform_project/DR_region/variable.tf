@@ -1,0 +1,17 @@
+#variable "vpc_id" {}
+variable "vpc_cidr" {}
+variable "vpc_name" {}
+variable "subnet_cidr" {}
+variable "subnet_name" {}
+variable "availability_zone" {}
+variable "map_public_ip_on_launch" {}
+variable "ami_id" {}
+variable "instance_type" {}
+variable "key_name" {}
+variable "associate_public_ip_address" {}
+variable "instance_name" {}
+variable "iam_role" {}
+variable "subnet_cidr_2" {}
+variable "availability_zone_2" {}
+variable "map_public_ip_on_launch_2" {}
+variable "subnet_name_2" {}

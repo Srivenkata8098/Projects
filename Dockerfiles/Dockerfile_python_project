@@ -1,0 +1,39 @@
+FROM python:3.11-slim
+
+RUN apt-get update && apt-get install -y \
+    openjdk-17-jdk \
+    curl \
+    git \
+    nodejs \
+    npm \
+    unzip \
+    bash \
+    docker.io \
+    openssh-client \
+    && npm install -g snyk \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN curl -sSLo sonar-scanner.zip https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006.zip && \
+    unzip sonar-scanner.zip -d /opt && \
+    mv /opt/sonar-scanner-* /opt/sonar-scanner/ && \
+    ln -s /opt/sonar-scanner/bin/sonar-scanner /usr/local/bin/sonar-scanner && \
+    rm -rf sonar-scanner.zip
+
+RUN pip install --no-cache-dir \
+    pylint \
+    coverage \
+    pytest \
+    flask
+
+RUN apt-get install -y curl gnupg && \
+    curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | \
+    gpg --dearmor -o /usr/share/keyrings/githubcli-archive-keyring.gpg && \
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" \
+  | tee /etc/apt/sources.list.d/github-cli.list > /dev/null && \
+     apt-get update && \
+     apt-get install -y gh && \
+     rm -rf /var/lib/apt/lists/*
+
+
+CMD ["/bin/bash"]

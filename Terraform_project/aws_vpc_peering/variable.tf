@@ -1,0 +1,13 @@
+variable "vpc_cidr" {}
+variable "vpc_name" {}
+variable "vpc_cidr2" {}
+variable "vpc_name2" {}
+variable "subnet_cidr_peer" {}
+variable "subnet_cidr_peer_dest" {}
+variable "availability_zone_peer" {}
+variable "availability_zone_peer_dest" {}
+variable "map_public_ip_on_launch_peer" {}
+variable "map_public_ip_on_launch_peer_dest" {}
+variable "ami" {}
+variable "key_name" {}
+variable "instance_type" {}

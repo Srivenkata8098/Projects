@@ -1,0 +1,13 @@
+vpc_cidr                          = "10.0.0.0/16"
+vpc_name                          = "vpc-peer"
+vpc_cidr2                         = "10.1.0.0/16"
+vpc_name2                         = "vpc-peer-dest"
+subnet_cidr_peer                  = "10.0.1.0/24"
+subnet_cidr_peer_dest             = "10.1.2.0/24"
+availability_zone_peer            = "us-east-1a"
+availability_zone_peer_dest       = "us-east-1b"
+map_public_ip_on_launch_peer      = false
+map_public_ip_on_launch_peer_dest = false
+ami                               = "ami-084568db4383264d4" # Replace with a valid AMI ID
+key_name                          = "sri"                   # Replace with a valid key pair name
+instance_type                     = "t2.micro"
